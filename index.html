@@ -165,33 +165,43 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-6px); }
   }
+  #letterVeil {
+    position: fixed;
+    inset: 0;
+    z-index: 13;
+    background: radial-gradient(ellipse at 50% 50%, rgba(10, 5, 8, 0.42) 0%, rgba(4, 2, 4, 0.76) 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.38s ease;
+  }
+  #letterVeil.show { opacity: 1; pointer-events: auto; }
   #letter {
     position: fixed;
-    right: clamp(16px, 3.6vw, 52px);
+    left: 50%;
     top: 50%;
     z-index: 14;
-    width: min(420px, calc(100vw - 32px));
-    max-height: min(78vh, 680px);
+    width: min(560px, calc(100vw - 32px));
+    max-height: min(82vh, 700px);
     overflow-y: auto;
     touch-action: pan-y;
-    padding: 28px 30px 24px;
+    padding: 30px 34px 26px;
     color: #3a2028;
     background:
       radial-gradient(ellipse at 18% 10%, rgba(255, 255, 255, 0.55), transparent 46%),
       linear-gradient(160deg, #fcf5e8 0%, #f4e7d2 55%, #ecdbc1 100%);
     border: 1px solid #d3b48a;
     border-radius: 4px;
-    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), inset 0 0 0 6px rgba(255, 255, 255, 0.32), inset 0 0 0 7px rgba(184, 143, 94, 0.28);
+    box-shadow: 0 26px 80px rgba(0, 0, 0, 0.8), inset 0 0 0 6px rgba(255, 255, 255, 0.32), inset 0 0 0 7px rgba(184, 143, 94, 0.28);
     opacity: 0;
     pointer-events: none;
-    transform: translateY(-50%) translateX(22px) scale(0.96);
-    transition: opacity 0.38s ease, transform 0.38s ease;
+    transform: translate(-50%, -50%) scale(0.94);
+    transition: opacity 0.38s ease, transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
     font-family: Georgia, "Times New Roman", serif;
   }
   #letter.open {
     opacity: 1;
     pointer-events: auto;
-    transform: translateY(-50%) translateX(0) scale(1);
+    transform: translate(-50%, -50%) scale(1);
   }
   #letter::-webkit-scrollbar { width: 6px; }
   #letter::-webkit-scrollbar-thumb { background: rgba(153, 43, 62, 0.35); border-radius: 99px; }
@@ -233,35 +243,88 @@
     padding: 3px 6px 0 0;
     color: #992b3e;
   }
-  .letter-note {
-    margin-top: 20px;
-    padding-top: 18px;
-    text-align: center;
-    border-top: 1px solid rgba(184, 143, 94, 0.5);
+  /* MAGIC ENDING — glowing letters that appear once the reader closes the letter */
+  #magicEnd {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(ellipse 66% 52% at 50% 50%, rgba(35, 13, 22, 0.72) 0%, rgba(10, 4, 8, 0.88) 58%, rgba(0, 0, 0, 0.94) 100%);
+    transition: opacity 0.7s ease;
   }
-  .letter-note .heart { color: #a72e43; font-size: 15px; letter-spacing: 0.35em; }
-  .letter-note .sign {
-    margin-top: 9px;
-    font-size: 26px;
+  #magicEnd.show { opacity: 1; pointer-events: auto; }
+  #magicEnd.fade { opacity: 0; pointer-events: none; }
+  .magic-heart {
+    font-size: clamp(20px, 3.6vw, 30px);
+    color: #e36278;
+    text-shadow: 0 0 18px rgba(227, 98, 120, 0.85), 0 0 42px rgba(227, 98, 120, 0.35);
+    opacity: 0;
+    animation: magicAppear 0.9s ease 0.1s forwards;
+  }
+  #magicWord {
+    margin-top: 12px;
+    font-family: Georgia, "Times New Roman", serif;
     font-style: italic;
-    color: #8e2639;
-    letter-spacing: 0.02em;
+    font-size: clamp(34px, 7vw, 68px);
+    letter-spacing: 0.04em;
+    text-align: center;
+    filter: drop-shadow(0 0 18px rgba(240, 180, 90, 0.5));
   }
-  .letter-note .flourish { margin-top: 8px; font-size: 11px; letter-spacing: 0.4em; color: #b08a58; }
+  #magicWord .mg {
+    display: inline-block;
+    opacity: 0;
+    color: #fde8c8;
+    text-shadow: 0 0 10px rgba(246, 193, 102, 0.85), 0 0 32px rgba(205, 70, 92, 0.5), 0 2px 6px rgba(0, 0, 0, 0.85);
+    animation: magicRise 0.95s cubic-bezier(0.2, 0.85, 0.2, 1) forwards;
+  }
+  #magicWord .mg:nth-child(3n) { color: #ffd6c6; }
+  #magicWord .mg:nth-child(4n) { color: #fff3da; }
+  .magic-flourish {
+    margin-top: 20px;
+    font-size: clamp(12px, 2vw, 16px);
+    letter-spacing: 0.45em;
+    color: #e8bd78;
+    text-shadow: 0 0 14px rgba(232, 189, 120, 0.65);
+    opacity: 0;
+    animation: magicAppear 1s ease 1.55s forwards;
+  }
+  .spark {
+    position: absolute;
+    color: #f5cf8e;
+    text-shadow: 0 0 12px rgba(245, 207, 142, 0.95), 0 0 26px rgba(227, 98, 120, 0.5);
+    opacity: 0;
+    animation: sparkle 2.9s ease-in-out infinite;
+  }
+  @keyframes magicRise {
+    0%   { opacity: 0; transform: translateY(20px) scale(0.72) rotate(-9deg); filter: blur(6px); }
+    60%  { opacity: 1; transform: translateY(-4px) scale(1.07) rotate(2deg); filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); filter: blur(0); }
+  }
+  @keyframes magicAppear {
+    from { opacity: 0; transform: scale(0.6); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; transform: translateY(10px) scale(0.5) rotate(0deg); }
+    45%      { opacity: 0.95; transform: translateY(-14px) scale(1.2) rotate(28deg); }
+  }
   @media (max-width: 720px) {
     #letterTab { top: auto; bottom: 92px; right: 18px; transform: translateX(18px) rotate(-7deg); }
     #letterTab.show { transform: translateX(0) rotate(-7deg); }
     #letterTab:hover { transform: translateX(-3px) rotate(-3deg) scale(1.05); }
     #letter {
-      top: auto;
-      bottom: 84px;
-      right: 50%;
-      width: min(420px, calc(100vw - 24px));
-      max-height: 52vh;
+      width: min(560px, calc(100vw - 24px));
+      max-height: 76vh;
       padding: 22px 22px 20px;
-      transform: translate(50%, 16px) scale(0.96);
+      transform: translate(-50%, -50%) scale(0.94);
     }
-    #letter.open { transform: translate(50%, 0) scale(1); }
+    #letter.open { transform: translate(-50%, -50%) scale(1); }
     #letter p { font-size: 13.5px; line-height: 1.62; }
   }
 </style>
@@ -275,6 +338,8 @@
   <span class="tabCaption">for Anuja &middot; open me</span>
 </button>
 
+<div id="letterVeil"></div>
+
 <article id="letter" aria-label="Letter to Anuja">
   <div class="letter-top">
     <span class="letter-eyebrow">A letter for Anuja</span>
@@ -284,12 +349,13 @@
   <p>Anuja, I'm proud of you how hard you're working. Do your best in whatever you are trying to achieve. Don't think of being alone I'm there whenever you want to vent your thoughts whether it be happy, sad or anger or whether it can be something u can't say. Just do what you want and what you need. FUCKING BREAK DA LEG OR WHATEVERRRRR.</p>
   <p>All the best to you and and and...... I love you very much.</p>
   <p>And don't think of me impressing or whatever, I want to do this because i love to do it so you don't owe me something so chill madam ji. I do it because I want to do it for you with or without asking it.</p>
-  <div class="letter-note">
-    <div class="heart">&#9829; &nbsp; &#9829; &nbsp; &#9829;</div>
-    <div class="sign">love you madam ji</div>
-    <div class="flourish">&#10022; &nbsp; &#10023; &nbsp; &#10022;</div>
-  </div>
 </article>
+
+<div id="magicEnd" aria-hidden="true">
+  <div class="magic-heart">&#9829;</div>
+  <div id="magicWord"></div>
+  <div class="magic-flourish">&#10022; &nbsp; &#10023; &nbsp; &#10022;</div>
+</div>
 
 <nav id="ui" aria-label="Flower selector">
   <button class="pill active" data-flower="lily">Lily</button>
@@ -1505,14 +1571,67 @@ let currentFlower = 'lily';
 const badgeEl = document.getElementById('badge');
 const letterTab = document.getElementById('letterTab');
 const letterEl = document.getElementById('letter');
+const letterVeil = document.getElementById('letterVeil');
+const magicEnd = document.getElementById('magicEnd');
+const magicWord = document.getElementById('magicWord');
 
-function setLetterOpen(open) {
+// Floating sparkles surrounding the closing words
+const SPARKS = [
+  [11, 26, 0.0, 15], [21, 68, 0.7, 12], [30, 20, 1.3, 18], [39, 74, 0.4, 11],
+  [48, 16, 1.1, 14], [58, 72, 0.2, 17], [67, 22, 1.6, 12], [77, 64, 0.9, 15],
+  [87, 30, 0.5, 13], [16, 44, 1.9, 10], [84, 48, 1.4, 11], [71, 38, 2.1, 9],
+  [26, 34, 2.3, 10], [62, 84, 0.8, 12]
+];
+for (const [x, y, delay, size] of SPARKS) {
+  const sp = document.createElement('span');
+  sp.className = 'spark';
+  sp.textContent = ['✦', '✧', '♥'][Math.floor(x) % 3];
+  sp.style.left = x + '%';
+  sp.style.top = y + '%';
+  sp.style.fontSize = size + 'px';
+  sp.style.animationDelay = delay + 's';
+  magicEnd.appendChild(sp);
+}
+
+let magicTimers = [];
+function clearMagic() {
+  for (const id of magicTimers) clearTimeout(id);
+  magicTimers = [];
+  magicEnd.classList.remove('show', 'fade');
+  magicEnd.setAttribute('aria-hidden', 'true');
+}
+
+function playMagicEnding() {
+  if (currentFlower !== 'bouquet') return;
+  clearMagic();
+  const text = 'love you madam ji';
+  magicWord.innerHTML = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = document.createElement('span');
+    ch.className = 'mg';
+    ch.textContent = text[i] === ' ' ? '\u00A0' : text[i];
+    ch.style.animationDelay = (0.18 + i * 0.085) + 's';
+    magicWord.appendChild(ch);
+  }
+  magicEnd.setAttribute('aria-hidden', 'false');
+  magicEnd.classList.add('show');
+  magicTimers.push(setTimeout(() => magicEnd.classList.add('fade'), 4400));
+  magicTimers.push(setTimeout(clearMagic, 5200));
+}
+magicEnd.addEventListener('pointerdown', clearMagic);
+
+function setLetterOpen(open, withEnding = true) {
+  const wasOpen = letterEl.classList.contains('open');
+  if (open) clearMagic();
   letterEl.classList.toggle('open', open);
+  letterVeil.classList.toggle('show', open);
   document.body.classList.toggle('letter-open', open);
   letterTab.setAttribute('aria-expanded', String(open));
+  if (!open && wasOpen && withEnding) playMagicEnding();
 }
 letterTab.addEventListener('click', () => setLetterOpen(true));
-document.getElementById('closeLetter').addEventListener('click', () => setLetterOpen(false));
+document.getElementById('closeLetter').addEventListener('click', e => { e.stopPropagation(); setLetterOpen(false); });
+letterVeil.addEventListener('click', () => setLetterOpen(false));
 
 // Bloom transition state machine: 'closing' -> swap -> 'opening' -> 'idle'
 const bloom = {
@@ -1546,7 +1665,8 @@ function applyFlowerGeometry(key) {
     setTimeout(() => { if (currentFlower === 'bouquet') letterTab.classList.add('show'); }, 900);
   } else {
     letterTab.classList.remove('show');
-    setLetterOpen(false);
+    setLetterOpen(false, false);
+    clearMagic();
   }
 
   seedRng(20261110);
