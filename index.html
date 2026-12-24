@@ -81,18 +81,223 @@
     white-space: nowrap;
     transition: opacity 0.28s ease, transform 0.28s ease;
   }
+
+  /* DEDICATION LETTER — ivory parchment & crimson ink against the dark bouquet */
+  #letterTab {
+    position: fixed;
+    right: clamp(16px, 3.6vw, 52px);
+    top: 47%;
+    z-index: 12;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%) translateX(18px) rotate(-7deg);
+    transition: opacity 0.55s ease, transform 0.45s ease;
+  }
+  #letterTab.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0) rotate(-7deg);
+  }
+  #letterTab:hover {
+    transform: translateY(-50%) translateX(-4px) rotate(-3deg) scale(1.05);
+  }
+  body.letter-open #letterTab { opacity: 0; pointer-events: none; }
+  .envelope {
+    position: relative;
+    width: 64px;
+    height: 44px;
+    border-radius: 5px;
+    background: linear-gradient(150deg, #fcf5e8, #ecd9c0 72%, #dfc3a3);
+    border: 1px solid #c9a477;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    animation: floatNote 3.6s ease-in-out infinite;
+  }
+  .envelope::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 251, 243, 0.94), rgba(236, 214, 187, 0.88));
+    clip-path: polygon(0 0, 100% 0, 50% 66%);
+    border-radius: 4px 4px 0 0;
+  }
+  .envelope::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(33deg, transparent 49.3%, rgba(176, 136, 92, 0.48) 49.7%, transparent 50.1%),
+      linear-gradient(-33deg, transparent 49.3%, rgba(176, 136, 92, 0.48) 49.7%, transparent 50.1%);
+  }
+  .seal {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    transform: translate(-50%, -50%);
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #dc5d6e, #992b3e 72%);
+    box-shadow: 0 2px 7px rgba(80, 10, 25, 0.55), inset 0 1px 1px rgba(255, 220, 220, 0.55);
+    color: #fff4e8;
+    font-size: 11px;
+    line-height: 21px;
+    text-align: center;
+    z-index: 2;
+  }
+  .tabCaption {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 11.5px;
+    color: #f2dbbb;
+    letter-spacing: 0.04em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
+    white-space: nowrap;
+  }
+  @keyframes floatNote {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  #letter {
+    position: fixed;
+    right: clamp(16px, 3.6vw, 52px);
+    top: 50%;
+    z-index: 14;
+    width: min(420px, calc(100vw - 32px));
+    max-height: min(78vh, 680px);
+    overflow-y: auto;
+    touch-action: pan-y;
+    padding: 28px 30px 24px;
+    color: #3a2028;
+    background:
+      radial-gradient(ellipse at 18% 10%, rgba(255, 255, 255, 0.55), transparent 46%),
+      linear-gradient(160deg, #fcf5e8 0%, #f4e7d2 55%, #ecdbc1 100%);
+    border: 1px solid #d3b48a;
+    border-radius: 4px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), inset 0 0 0 6px rgba(255, 255, 255, 0.32), inset 0 0 0 7px rgba(184, 143, 94, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%) translateX(22px) scale(0.96);
+    transition: opacity 0.38s ease, transform 0.38s ease;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  #letter.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0) scale(1);
+  }
+  #letter::-webkit-scrollbar { width: 6px; }
+  #letter::-webkit-scrollbar-thumb { background: rgba(153, 43, 62, 0.35); border-radius: 99px; }
+  .letter-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .letter-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #9a6a48;
+  }
+  #closeLetter {
+    appearance: none;
+    border: 1px solid rgba(153, 43, 62, 0.3);
+    background: rgba(153, 43, 62, 0.08);
+    color: #8a2a3c;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  #closeLetter:hover { background: rgba(153, 43, 62, 0.18); }
+  .letter-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c79b63 18%, #c79b63 82%, transparent);
+    margin: 8px 0 18px;
+  }
+  #letter p {
+    margin: 0 0 15px;
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: #3c232b;
+  }
+  #letter p:first-of-type::first-letter {
+    font-size: 32px;
+    float: left;
+    line-height: 0.9;
+    padding: 3px 6px 0 0;
+    color: #992b3e;
+  }
+  .letter-note {
+    margin-top: 20px;
+    padding-top: 18px;
+    text-align: center;
+    border-top: 1px solid rgba(184, 143, 94, 0.5);
+  }
+  .letter-note .heart { color: #a72e43; font-size: 15px; letter-spacing: 0.35em; }
+  .letter-note .sign {
+    margin-top: 9px;
+    font-size: 26px;
+    font-style: italic;
+    color: #8e2639;
+    letter-spacing: 0.02em;
+  }
+  .letter-note .flourish { margin-top: 8px; font-size: 11px; letter-spacing: 0.4em; color: #b08a58; }
+  @media (max-width: 720px) {
+    #letterTab { top: auto; bottom: 92px; right: 18px; transform: translateX(18px) rotate(-7deg); }
+    #letterTab.show { transform: translateX(0) rotate(-7deg); }
+    #letterTab:hover { transform: translateX(-3px) rotate(-3deg) scale(1.05); }
+    #letter {
+      top: auto;
+      bottom: 84px;
+      right: 50%;
+      width: min(420px, calc(100vw - 24px));
+      max-height: 52vh;
+      padding: 22px 22px 20px;
+      transform: translate(50%, 16px) scale(0.96);
+    }
+    #letter.open { transform: translate(50%, 0) scale(1); }
+    #letter p { font-size: 13.5px; line-height: 1.62; }
+  }
 </style>
 </head>
 <body>
 <div id="badge">Lily &middot; Point-Lines</div>
 <canvas id="gl"></canvas>
+
+<button id="letterTab" type="button" aria-label="Open the letter for Anuja" aria-expanded="false">
+  <span class="envelope"><span class="seal">&#9829;</span></span>
+  <span class="tabCaption">for Anuja &middot; open me</span>
+</button>
+
+<article id="letter" aria-label="Letter to Anuja">
+  <div class="letter-top">
+    <span class="letter-eyebrow">A letter for Anuja</span>
+    <button id="closeLetter" type="button" aria-label="Close letter">&times;</button>
+  </div>
+  <div class="letter-rule"></div>
+  <p>Anuja, I'm proud of you how hard you're working. Do your best in whatever you are trying to achieve. Don't think of being alone I'm there whenever you want to vent your thoughts whether it be happy, sad or anger or whether it can be something u can't say. Just do what you want and what you need. FUCKING BREAK DA LEG OR WHATEVERRRRR.</p>
+  <p>All the best to you and and and...... I love you very much.</p>
+  <p>And don't think of me impressing or whatever, I want to do this because i love to do it so you don't owe me something so chill madam ji. I do it because I want to do it for you with or without asking it.</p>
+  <div class="letter-note">
+    <div class="heart">&#9829; &nbsp; &#9829; &nbsp; &#9829;</div>
+    <div class="sign">love you madam ji</div>
+    <div class="flourish">&#10022; &nbsp; &#10023; &nbsp; &#10022;</div>
+  </div>
+</article>
+
 <nav id="ui" aria-label="Flower selector">
   <button class="pill active" data-flower="lily">Lily</button>
   <button class="pill" data-flower="rose">Rose</button>
   <button class="pill" data-flower="spider">Spider Lily</button>
   <button class="pill" data-flower="sunflower">Sunflower</button>
   <button class="pill" data-flower="hibiscus">Hibiscus</button>
-  <button class="pill" data-flower="bouquet">Mixed Bouquet</button>
+  <button class="pill" data-flower="bouquet">Bouquet to Anuja</button>
 </nav>
 
 <script>
@@ -1148,7 +1353,7 @@ const VS = `
 attribute vec3 aPos, aCol, aVec;
 attribute vec2 aSF;
 uniform mat3 uR;
-uniform float uT, uF, uAsp, uPs, uAlpha, uBias, uHair, uCamW, uCamY, uBloom, uDir;
+uniform float uT, uF, uAsp, uPs, uAlpha, uBias, uHair, uCamW, uCamY, uBloom, uDir, uDust;
 varying vec4 vC;
 
 vec3 flow(vec3 p, float t) {
@@ -1182,6 +1387,26 @@ void main() {
   rel.y *= mix(0.14, 1.0, smoothstep(0.0, 0.85, unfurl));
   p = budAnchor + rel;
 
+  // Dust-to-bouquet: shimmering motes drift in a wide cloud, then gather into the stems & blooms
+  if (uDust > 0.001) {
+    float sd = s * 6.2831853;
+    vec3 scatter = vec3(
+      sin(s * 127.1 + sd * 2.3) * 2.60 + cos(s * 71.3) * 1.00,
+      cos(s * 93.7 + sd * 1.7) * 1.85 + sin(s * 41.9) * 0.70 + 0.30,
+      sin(s * 151.7 + sd * 3.1) * 1.70 + cos(s * 59.1) * 0.90
+    );
+    float sw = uDust * (1.35 + 0.70 * sin(s * 19.0));
+    float cw = cos(sw), snw = sin(sw);
+    vec3 cloud = aPos;
+    cloud.xz = mat2(cw, -snw, snw, cw) * cloud.xz;
+    cloud += scatter + 0.10 * vec3(
+      sin(uT * 0.9 + s * 210.0),
+      cos(uT * 0.8 + s * 170.0),
+      sin(uT * 1.1 + s * 140.0)
+    );
+    p = mix(p, cloud, uDust);
+  }
+
   p += 0.042 * flow(p, uT);
   p += 0.011 * flow(p * 3.7 + 4.0, uT * 1.9);
   p += 0.0035 * vec3(
@@ -1204,9 +1429,12 @@ void main() {
   float depth = clamp((q.z + 1.5) / 3.0, 0.0, 1.0);
   float shade = mix(0.80, 1.08, depth);
   gl_Position = vec4(q.x * uF / uAsp, (q.y + uCamY) * uF, (-q.z * 0.15 - uBias) * w, w);
-  gl_PointSize = uPs * (0.35 + 0.65 * unfurl) * uCamW / w * (0.92 + 0.16 * depth);
+  gl_PointSize = uPs * (0.35 + 0.65 * unfurl) * uCamW / w * (0.92 + 0.16 * depth) * mix(1.0, 0.72, uDust);
   float fade = smoothstep(0.0, 0.35, b);
-  vC = vec4(min(aCol * shade * (0.45 + 0.55 * fade), vec3(1.0)), uAlpha * fade * (1.0 - 0.45 * tip));
+  float dustGlow = uDust * (0.48 + 0.52 * sin(s * 117.0 + uT * 2.2) * sin(s * 117.0 + uT * 2.2));
+  float alphaFade = max(fade, dustGlow);
+  vec3 baseCol = mix(aCol, vec3(0.99, 0.88, 0.68), uDust * 0.50);
+  vC = vec4(min(baseCol * shade * (0.45 + 0.55 * alphaFade), vec3(1.0)), uAlpha * alphaFade * (1.0 - 0.45 * tip));
 }
 `;
 
@@ -1237,7 +1465,7 @@ gl.useProgram(prog);
 const loc = {};
 for (const n of ['aPos', 'aCol', 'aVec', 'aSF']) loc[n] = gl.getAttribLocation(prog, n);
 const U = {};
-for (const n of ['uR', 'uT', 'uF', 'uAsp', 'uPs', 'uAlpha', 'uBias', 'uHair', 'uCamW', 'uCamY', 'uBloom', 'uDir']) {
+for (const n of ['uR', 'uT', 'uF', 'uAsp', 'uPs', 'uAlpha', 'uBias', 'uHair', 'uCamW', 'uCamY', 'uBloom', 'uDir', 'uDust']) {
   U[n] = gl.getUniformLocation(prog, n);
 }
 
@@ -1269,12 +1497,22 @@ const FLOWER_META = {
   spider:    { label: 'Red Spider Lily · Point-Lines',camW: 7.6, camY: 0.28, spanY: 2.85, spanX: 2.65, build: buildSpiderLilyScene },
   sunflower: { label: 'Sunflower · Point-Lines',      camW: 7.4, camY: 0.26, spanY: 2.75, spanX: 2.55, build: buildSunflowerScene },
   hibiscus:  { label: 'Hibiscus · Point-Lines',       camW: 7.4, camY: 0.26, spanY: 2.75, spanX: 2.55, build: buildHibiscusScene },
-  bouquet:   { label: 'Mixed Bouquet · Point-Lines',  camW: 7.8, camY: 0.28, spanY: 2.95, spanX: 2.75, build: buildBouquetScene }
+  bouquet:   { label: 'Bouquet to Anuja · Point-Lines', camW: 7.8, camY: 0.28, spanY: 2.95, spanX: 2.75, build: buildBouquetScene }
 };
 
 const FLOWER_KEYS = Object.keys(FLOWER_META);
 let currentFlower = 'lily';
 const badgeEl = document.getElementById('badge');
+const letterTab = document.getElementById('letterTab');
+const letterEl = document.getElementById('letter');
+
+function setLetterOpen(open) {
+  letterEl.classList.toggle('open', open);
+  document.body.classList.toggle('letter-open', open);
+  letterTab.setAttribute('aria-expanded', String(open));
+}
+letterTab.addEventListener('click', () => setLetterOpen(true));
+document.getElementById('closeLetter').addEventListener('click', () => setLetterOpen(false));
 
 // Bloom transition state machine: 'closing' -> swap -> 'opening' -> 'idle'
 const bloom = {
@@ -1302,6 +1540,14 @@ function applyFlowerGeometry(key) {
     btn.classList.toggle('active', active);
     if (active) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   });
+
+  // The little letter appears beside the bouquet once the dust has begun to settle
+  if (key === 'bouquet') {
+    setTimeout(() => { if (currentFlower === 'bouquet') letterTab.classList.add('show'); }, 900);
+  } else {
+    letterTab.classList.remove('show');
+    setLetterOpen(false);
+  }
 
   seedRng(20261110);
   clearBuffers();
@@ -1363,6 +1609,7 @@ const zoom = { cur: 1.0, target: 1.0 };
 let isDragging = false, lastX = 0, lastY = 0, pinchDist = 0;
 
 cv.addEventListener('pointerdown', e => {
+  if (letterEl.classList.contains('open')) setLetterOpen(false);
   isDragging = true;
   lastX = e.clientX;
   lastY = e.clientY;
@@ -1425,6 +1672,8 @@ addEventListener('keydown', e => {
     const idx = Number(e.key) - 1;
     const curIdx = FLOWER_KEYS.indexOf(currentFlower);
     transitionToFlower(FLOWER_KEYS[idx], idx >= curIdx ? 1.0 : -1.0);
+  } else if (e.key === 'Escape') {
+    setLetterOpen(false);
   }
 });
 
@@ -1433,9 +1682,10 @@ function frameLoop(now) {
   last = now;
   if (!paused) t += dt;
 
-  // Advance bloom transition state machine
+  // Advance bloom transition state machine (bouquet gathers more slowly from dust)
   if (bloom.phase === 'closing') {
-    bloom.progress = Math.max(0.0, bloom.progress - dt / 0.42);
+    const closeDur = currentFlower === 'bouquet' ? 0.55 : 0.42;
+    bloom.progress = Math.max(0.0, bloom.progress - dt / closeDur);
     if (bloom.progress <= 0.0) {
       if (bloom.pendingKey) {
         applyFlowerGeometry(bloom.pendingKey);
@@ -1444,7 +1694,8 @@ function frameLoop(now) {
       bloom.phase = 'opening';
     }
   } else if (bloom.phase === 'opening') {
-    bloom.progress = Math.min(1.0, bloom.progress + dt / 1.15);
+    const openDur = currentFlower === 'bouquet' ? 2.1 : 1.15;
+    bloom.progress = Math.min(1.0, bloom.progress + dt / openDur);
     if (bloom.progress >= 1.0) {
       bloom.phase = 'idle';
     }
@@ -1485,6 +1736,7 @@ function frameLoop(now) {
   gl.uniform1f(U.uHair, 1.0 + 0.45 * Math.sin(t * 0.55));
   gl.uniform1f(U.uBloom, bloom.progress);
   gl.uniform1f(U.uDir, bloom.dir);
+  gl.uniform1f(U.uDust, currentFlower === 'bouquet' ? Math.pow(Math.max(0.0, 1.0 - bloom.progress), 1.35) : 0.0);
 
   // 1. Opaque point-cloud pass
   gl.disable(gl.BLEND);
